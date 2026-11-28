@@ -8,10 +8,10 @@ export interface SiteConfig {
 }
 
 export const SITE: SiteConfig = {
-  name: 'Ezra Long',
-  title: 'Ezra Long',
+  name: 'Enze Long',
+  title: 'Enze Long',
   description:
-    'Ezra Long writes about artificial intelligence, distributed systems, investing, and mathematics.',
+    'Enze Long writes about artificial intelligence, distributed systems, investing, and mathematics.',
   // Keep in sync with astro.config.mjs (`site`) and public/robots.txt when switching domains.
   url: 'https://lavidal.github.io',
   github: 'https://github.com/lavidal',

@@ -1,6 +1,6 @@
-# Ezra Long — Personal Website & Blog
+# Enze Long — Personal Website & Blog
 
-Minimal academic personal website and blog for **Ezra Long**, built with Astro, TypeScript (strict), KaTeX, and self-hosted variable fonts.
+Minimal academic personal website and blog for **Enze Long**, built with Astro, TypeScript (strict), KaTeX, and self-hosted variable fonts.
 
 ## Stack
 
@@ -57,17 +57,17 @@ Project entries live in `src/content/projects/*.md`. New entries start with `dra
 
 The `main` branch deploys automatically via `.github/workflows/deploy.yml` to `https://lavidal.github.io/`. The legacy Hexo blog remains archived on the `source` and `master` branches.
 
-## Switching to a Custom Domain (e.g. `ezralong.com`)
+## Switching to a Custom Domain (e.g. `enzelong.com`)
 
-1. **Purchase the domain** (e.g. `ezralong.com` or `ezralong.dev`) at a registrar such as Cloudflare Registrar or Porkbun.
+1. **Purchase the domain** (e.g. `enzelong.com` or `enzelong.dev`) at a registrar such as Cloudflare Registrar or Porkbun.
 2. **Add `public/CNAME`** containing only the bare domain on a single line:
    ```text
-   ezralong.com
+   enzelong.com
    ```
 3. **Update the site URL in three places**:
-   - `astro.config.mjs` (`site: 'https://ezralong.com'`)
-   - `src/site.config.ts` (`url: 'https://ezralong.com'`)
-   - `public/robots.txt` (`Sitemap: https://ezralong.com/sitemap-index.xml`)
+   - `astro.config.mjs` (`site: 'https://enzelong.com'`)
+   - `src/site.config.ts` (`url: 'https://enzelong.com'`)
+   - `public/robots.txt` (`Sitemap: https://enzelong.com/sitemap-index.xml`)
 4. **Configure DNS records at your registrar**:
    - Apex domain (`@`) `A` records:
      - `185.199.108.153`
@@ -81,6 +81,6 @@ The `main` branch deploys automatically via `.github/workflows/deploy.yml` to `h
      - `2606:50c0:8003::153`
    - `www` subdomain `CNAME` record pointing to `lavidal.github.io`
 5. **Attach the domain to GitHub Pages and verify ownership**:
-   - Run `gh api -X PUT repos/lavidal/lavidal.github.io/pages -f cname=ezralong.com` (or set it in Repository Settings &rarr; Pages).
+   - Run `gh api -X PUT repos/lavidal/lavidal.github.io/pages -f cname=enzelong.com` (or set it in Repository Settings &rarr; Pages).
    - Enable **Enforce HTTPS** once the certificate provisions.
    - Verify the domain in your GitHub account **Settings &rarr; Pages** to prevent subdomain takeover.
