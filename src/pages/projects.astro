@@ -1,0 +1,56 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import { getPublishedProjects } from '../lib/collections';
+import { SITE } from '../site.config';
+
+const projects = await getPublishedProjects();
+---
+
+<BaseLayout
+  title="Projects"
+  description="Selected software engineering, AI, and quantitative finance projects by Ezra Long."
+>
+  <header class="page-header">
+    <h1>Projects</h1>
+    <p class="muted">
+      Selected systems, research tools, and experiments across AI, distributed systems, and
+      investing.
+    </p>
+  </header>
+
+  {projects.length > 0 ? (
+    <section aria-label="Project list">
+      {projects.map((project) => (
+        <ProjectCard project={project} />
+      ))}
+    </section>
+  ) : (
+    <section class="empty-state">
+      <p>
+        Most of my work currently lives in private repositories. Selected projects will appear here
+        as I write them up.
+      </p>
+      <p>
+        In the meantime, public repositories are on{' '}
+        <a href={SITE.github} rel="noopener noreferrer" target="_blank">
+          GitHub
+        </a>
+        .
+      </p>
+    </section>
+  )}
+</BaseLayout>
+
+<style>
+  .empty-state {
+    padding: 1.25rem 0;
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+    color: var(--muted);
+  }
+
+  .empty-state p:last-child {
+    margin-bottom: 0;
+  }
+</style>

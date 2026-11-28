@@ -1,0 +1,24 @@
+---
+import { render } from 'astro:content';
+import PostLayout from '../../layouts/PostLayout.astro';
+import { getPublishedWriting } from '../../lib/collections';
+import { adjacentPosts } from '../../lib/content';
+import { readingTime } from '../../lib/readingTime';
+
+export async function getStaticPaths() {
+  const posts = await getPublishedWriting();
+  return posts.map((post) => ({
+    params: { slug: post.id },
+    props: { post, posts },
+  }));
+}
+
+const { post, posts } = Astro.props;
+const { Content, headings } = await render(post);
+const minutes = readingTime(post.body ?? '');
+const { prev, next } = adjacentPosts(posts, post.id);
+---
+
+<PostLayout post={post} minutes={minutes} headings={headings} prev={prev} next={next}>
+  <Content />
+</PostLayout>

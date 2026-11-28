@@ -1,0 +1,68 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PostList from '../../components/PostList.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import TopicChips from '../../components/TopicChips.astro';
+import { getTopic, TOPIC_IDS, TOPICS } from '../../data/topics';
+import { getPublishedProjectsByTopic, getPublishedWritingByTopic } from '../../lib/collections';
+
+export function getStaticPaths() {
+  return TOPICS.map((topic) => ({
+    params: { topic: topic.id },
+  }));
+}
+
+const { topic: topicId } = Astro.params;
+const topic = getTopic(topicId);
+const posts = await getPublishedWritingByTopic(topic.id);
+const projects = await getPublishedProjectsByTopic(topic.id);
+---
+
+<BaseLayout title={topic.label} description={topic.blurb}>
+  <header class="page-header">
+    <p class="meta breadcrumb">
+      <a href="/writing">Writing</a> / Topic
+    </p>
+    <h1>{topic.label}</h1>
+    <p class="muted">{topic.blurb}</p>
+    <div class="topic-bar">
+      <TopicChips topics={TOPIC_IDS} activeTopic={topic.id} />
+    </div>
+  </header>
+
+  <section aria-labelledby="topic-writing-heading">
+    <h2 id="topic-writing-heading" class="section-heading">
+      Writing
+    </h2>
+    {posts.length > 0 ? (
+      <PostList posts={posts} showTopics />
+    ) : (
+      <p class="muted">Nothing here yet.</p>
+    )}
+  </section>
+
+  {projects.length > 0 && (
+    <section aria-labelledby="topic-projects-heading">
+      <h2 id="topic-projects-heading" class="section-heading">
+        Related projects
+      </h2>
+      {projects.map((project) => (
+        <ProjectCard project={project} />
+      ))}
+    </section>
+  )}
+</BaseLayout>
+
+<style>
+  .breadcrumb {
+    margin-bottom: 0.4rem;
+  }
+
+  .breadcrumb a {
+    color: var(--muted);
+  }
+
+  .topic-bar {
+    margin-top: 0.85rem;
+  }
+</style>

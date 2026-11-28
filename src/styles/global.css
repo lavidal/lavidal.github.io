@@ -1,0 +1,306 @@
+:root {
+  --bg: #fbfaf7;
+  --fg: #1c1c1e;
+  --muted: #5c5a55;
+  --rule: #e6e2da;
+  --accent: #1f4fa3;
+  --accent-hover: #163a7a;
+  --code-bg: #f3f1ec;
+  --badge-bg: #f0ede6;
+  --status-exploration-bg: #f5eedb;
+  --status-exploration-fg: #6b4c00;
+  --status-sketch-bg: #e7eef9;
+  --status-sketch-fg: #1b4388;
+  --status-verified-bg: #e5f3ea;
+  --status-verified-fg: #185c37;
+
+  --font-serif:
+    'Source Serif 4 Variable', 'Source Serif 4', 'Noto Serif SC', 'Songti SC', 'SimSun', Georgia,
+    serif;
+  --font-sans: 'Inter Variable', 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, monospace;
+
+  --measure: 68ch;
+  --space-xs: 0.4rem;
+  --space-sm: 0.75rem;
+  --space-md: 1.25rem;
+  --space-lg: 2rem;
+  --space-xl: 3.25rem;
+}
+
+[data-theme='dark'] {
+  --bg: #141517;
+  --fg: #e7e5e0;
+  --muted: #a6a39c;
+  --rule: #2a2c30;
+  --accent: #8fb4ff;
+  --accent-hover: #b5ceff;
+  --code-bg: #1c1e22;
+  --badge-bg: #222429;
+  --status-exploration-bg: #2d2616;
+  --status-exploration-fg: #f0c975;
+  --status-sketch-bg: #19253a;
+  --status-sketch-fg: #9cc0ff;
+  --status-verified-bg: #162b1f;
+  --status-verified-fg: #82d9a2;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background-color: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-serif);
+  font-size: clamp(1rem, 0.96rem + 0.22vw, 1.125rem);
+  line-height: 1.72;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--bg);
+  color: var(--fg);
+}
+
+main {
+  flex: 1 0 auto;
+  width: 100%;
+  max-width: calc(var(--measure) + 2.5rem);
+  margin: 0 auto;
+  padding: var(--space-lg) 1.25rem var(--space-xl);
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: var(--accent);
+  color: var(--bg);
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  padding: 0.5rem 0.9rem;
+  z-index: 100;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  left: 1rem;
+  top: 1rem;
+  border-radius: 4px;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+  color: var(--fg);
+  margin: 0 0 var(--space-sm);
+}
+
+h1 {
+  font-size: clamp(1.75rem, 1.5rem + 1.1vw, 2.25rem);
+  margin-bottom: var(--space-md);
+}
+
+h2 {
+  font-size: clamp(1.3rem, 1.18rem + 0.55vw, 1.55rem);
+  margin-top: var(--space-xl);
+}
+
+h3 {
+  font-size: clamp(1.1rem, 1.04rem + 0.25vw, 1.25rem);
+  margin-top: var(--space-lg);
+}
+
+p,
+ul,
+ol,
+blockquote,
+pre,
+table {
+  margin: 0 0 var(--space-md);
+}
+
+ul,
+ol {
+  padding-left: 1.35rem;
+}
+
+li + li {
+  margin-top: 0.35rem;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+a:hover {
+  color: var(--accent-hover);
+}
+
+hr {
+  border: 0;
+  border-top: 1px solid var(--rule);
+  margin: var(--space-lg) 0;
+}
+
+blockquote {
+  border-left: 2px solid var(--rule);
+  margin-left: 0;
+  padding-left: var(--space-md);
+  color: var(--muted);
+  font-style: italic;
+}
+
+code {
+  font-family: var(--font-mono);
+  font-size: 0.86em;
+  background-color: var(--code-bg);
+  padding: 0.12em 0.36em;
+  border-radius: 3px;
+}
+
+pre {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  line-height: 1.6;
+  background-color: var(--code-bg);
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  padding: 1rem 1.15rem;
+  overflow-x: auto;
+}
+
+pre code {
+  background: transparent;
+  padding: 0;
+  font-size: inherit;
+}
+
+/* Shiki dual-theme support */
+[data-theme='dark'] .astro-code,
+[data-theme='dark'] .astro-code span {
+  color: var(--shiki-dark) !important;
+  background-color: var(--code-bg) !important;
+  font-style: var(--shiki-dark-font-style) !important;
+  font-weight: var(--shiki-dark-font-weight) !important;
+  text-decoration: var(--shiki-dark-text-decoration) !important;
+}
+
+/* Tables */
+.table-wrap,
+article table {
+  display: block;
+  width: 100%;
+  overflow-x: auto;
+  border-collapse: collapse;
+  font-size: 0.94rem;
+}
+
+article th,
+article td {
+  border-bottom: 1px solid var(--rule);
+  padding: 0.5rem 0.75rem;
+  text-align: left;
+  vertical-align: top;
+}
+
+article th {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+
+/* KaTeX overflow safety */
+.katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.25rem 0;
+  margin: var(--space-md) 0;
+}
+
+/* Footnotes */
+.footnotes {
+  margin-top: var(--space-xl);
+  padding-top: var(--space-md);
+  border-top: 1px solid var(--rule);
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.meta {
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.lead {
+  font-size: clamp(1.06rem, 1rem + 0.3vw, 1.2rem);
+  color: var(--fg);
+  line-height: 1.65;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.section-heading {
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  margin-top: var(--space-xl);
+  margin-bottom: var(--space-md);
+  padding-bottom: 0.4rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+.badge {
+  display: inline-block;
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 500;
+  line-height: 1.3;
+  padding: 0.14rem 0.45rem;
+  border-radius: 3px;
+  background-color: var(--badge-bg);
+  color: var(--muted);
+  text-decoration: none;
+  vertical-align: middle;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

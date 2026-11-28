@@ -1,0 +1,80 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PostList from '../components/PostList.astro';
+import StatusBadge from '../components/StatusBadge.astro';
+import { getPublishedWritingByTopic } from '../lib/collections';
+
+const mathPosts = await getPublishedWritingByTopic('math');
+---
+
+<BaseLayout
+  title="Mathematics"
+  description="Competition-style problem notes, proof sketches, and conjecture explorations."
+>
+  <header class="page-header">
+    <h1>Mathematics</h1>
+    <p class="lead">
+      I have a background in mathematics competitions and enjoy working on elementary number theory,
+      combinatorics, inequalities, and open conjectures.
+    </p>
+    <p class="muted">
+      Mathematical writing here is tagged by rigor level so unfinished arguments are never confused
+      with finished proofs. Notes marked <em>Exploration</em> or <em>Proof sketch</em> are working
+      arguments and are not claimed as rigorous proofs.
+    </p>
+  </header>
+
+  <section aria-labelledby="legend-heading">
+    <h2 id="legend-heading" class="section-heading">
+      Status legend
+    </h2>
+    <ul class="legend-list">
+      <li>
+        <StatusBadge status="exploration" />
+        <span>Heuristic observations, counterexample searches, or early conjecture framing.</span>
+      </li>
+      <li>
+        <StatusBadge status="proof-sketch" />
+        <span>
+          Main proof structure outlined; edge cases and technical lemmas still under review.
+        </span>
+      </li>
+      <li>
+        <StatusBadge status="verified" />
+        <span>Argument checked step by step from stated assumptions.</span>
+      </li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="math-notes-heading">
+    <h2 id="math-notes-heading" class="section-heading">
+      Notes &amp; essays
+    </h2>
+    {mathPosts.length > 0 ? (
+      <PostList posts={mathPosts} showTopics />
+    ) : (
+      <p class="muted">No mathematical notes published yet.</p>
+    )}
+  </section>
+</BaseLayout>
+
+<style>
+  .legend-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+    font-size: 0.94rem;
+    color: var(--muted);
+  }
+
+  .legend-list li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.6rem;
+    margin: 0;
+  }
+</style>

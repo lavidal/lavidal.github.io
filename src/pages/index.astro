@@ -1,0 +1,145 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PostList from '../components/PostList.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import { TOPICS } from '../data/topics';
+import { getPublishedProjects, getPublishedWriting } from '../lib/collections';
+import { SITE } from '../site.config';
+
+const recentPosts = (await getPublishedWriting()).slice(0, 5);
+const featuredProjects = (await getPublishedProjects()).filter((p) => p.data.featured);
+---
+
+<BaseLayout description={SITE.description}>
+  <section class="intro">
+    <h1>{SITE.name}</h1>
+    <p class="lead">
+      I'm Ezra Long, a software engineer. I write about AI, distributed systems, investing, and
+      mathematics.
+    </p>
+    <p>
+      I spend most of my time building software systems and studying how intelligence, computation,
+      and capital compound over time. Earlier on, I spent a lot of time with competition
+      mathematics, and I still keep a notebook of problems, proof sketches, and conjectures.
+    </p>
+  </section>
+
+  <section aria-labelledby="topics-heading">
+    <h2 id="topics-heading" class="section-heading">
+      What I think about
+    </h2>
+    <ul class="topic-grid">
+      {TOPICS.map((topic) => (
+        <li class="topic-item">
+          <a href={`/topics/${topic.id}`} class="topic-name">
+            {topic.label}
+          </a>
+          <p class="topic-blurb">{topic.blurb}</p>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section aria-labelledby="writing-heading">
+    <div class="section-row">
+      <h2 id="writing-heading" class="section-heading">
+        Recent writing
+      </h2>
+      <a href="/writing" class="meta section-more">
+        All writing &rarr;
+      </a>
+    </div>
+    {recentPosts.length > 0 ? (
+      <PostList posts={recentPosts} />
+    ) : (
+      <p class="muted">Nothing published yet.</p>
+    )}
+  </section>
+
+  {featuredProjects.length > 0 && (
+    <section aria-labelledby="projects-heading">
+      <div class="section-row">
+        <h2 id="projects-heading" class="section-heading">
+          Selected projects
+        </h2>
+        <a href="/projects" class="meta section-more">
+          All projects &rarr;
+        </a>
+      </div>
+      {featuredProjects.map((project) => (
+        <ProjectCard project={project} />
+      ))}
+    </section>
+  )}
+</BaseLayout>
+
+<style>
+  .intro h1 {
+    margin-bottom: 0.75rem;
+  }
+
+  .topic-grid {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.15rem 1.75rem;
+  }
+
+  .topic-item {
+    margin: 0;
+  }
+
+  .topic-name {
+    font-family: var(--font-serif);
+    font-weight: 600;
+    font-size: 1.05rem;
+    color: var(--fg);
+    text-decoration: none;
+  }
+
+  .topic-name:hover {
+    color: var(--accent);
+    text-decoration: underline;
+  }
+
+  .topic-blurb {
+    margin: 0.25rem 0 0;
+    font-size: 0.92rem;
+    color: var(--muted);
+    line-height: 1.55;
+  }
+
+  .section-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: var(--space-xl);
+    margin-bottom: var(--space-md);
+    padding-bottom: 0.4rem;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .section-row .section-heading {
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  .section-more {
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .section-more:hover {
+    text-decoration: underline;
+  }
+
+  @media (max-width: 560px) {
+    .topic-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

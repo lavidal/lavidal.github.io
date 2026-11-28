@@ -1,0 +1,8 @@
+# TODO
+
+- [ ] Personalize the intro and bio copy in `src/pages/index.astro` and `src/pages/about.astro`.
+- [ ] Add a contact email in `src/site.config.ts` when ready (leaving it empty hides the email link).
+- [ ] Review draft project cards in `src/content/projects/` and set `draft: false` on any private projects you want to showcase (keeping coursework `repo` links private).
+- [ ] Register a custom domain (e.g., `ezralong.com`) and follow the custom-domain checklist in `README.md`.
+- [ ] Write and publish your first mathematics conjecture or systems post in `src/content/writing/`.
+- [ ] Optional: add Giscus comments, privacy-friendly analytics (e.g., Cloudflare Web Analytics), or custom per-post OpenGraph images.

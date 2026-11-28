@@ -1,0 +1,46 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PostList from '../../components/PostList.astro';
+import TopicChips from '../../components/TopicChips.astro';
+import { TOPIC_IDS } from '../../data/topics';
+import { getPublishedWriting } from '../../lib/collections';
+import { groupByYear } from '../../lib/content';
+
+const posts = await getPublishedWriting();
+const years = groupByYear(posts);
+---
+
+<BaseLayout title="Writing" description="Essays and technical notes by Ezra Long.">
+  <header class="page-header">
+    <h1>Writing</h1>
+    <p class="muted">
+      Essays and technical notes in English and Chinese. Browse by topic or read chronologically.
+    </p>
+    <div class="topic-bar">
+      <TopicChips topics={TOPIC_IDS} />
+    </div>
+  </header>
+
+  {years.length > 0 ? (
+    years.map(([year, entries]) => (
+      <section aria-labelledby={`year-${year}`}>
+        <h2 id={`year-${year}`} class="section-heading">
+          {year}
+        </h2>
+        <PostList posts={entries} />
+      </section>
+    ))
+  ) : (
+    <p class="muted">No posts published yet.</p>
+  )}
+</BaseLayout>
+
+<style>
+  .page-header {
+    margin-bottom: var(--space-lg);
+  }
+
+  .topic-bar {
+    margin-top: 0.85rem;
+  }
+</style>

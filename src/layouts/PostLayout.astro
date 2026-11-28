@@ -1,0 +1,178 @@
+---
+import 'katex/dist/katex.min.css';
+import type { MarkdownHeading } from 'astro';
+import BaseLayout from './BaseLayout.astro';
+import FormattedDate from '../components/FormattedDate.astro';
+import TopicChips from '../components/TopicChips.astro';
+import StatusBadge from '../components/StatusBadge.astro';
+import type { WritingEntry } from '../lib/collections';
+
+interface Props {
+  post: WritingEntry;
+  minutes: number;
+  headings: MarkdownHeading[];
+  prev?: WritingEntry;
+  next?: WritingEntry;
+}
+
+const { post, minutes, headings, prev, next } = Astro.props;
+const { title, description, date, updated, topics, lang, status, draft } = post.data;
+
+const tocHeadings = headings.filter((h) => h.depth === 2 || h.depth === 3);
+const showToc = tocHeadings.length >= 3;
+---
+
+<BaseLayout title={title} description={description} ogType="article">
+  <article lang={lang === 'zh' ? 'zh-CN' : 'en'} class="post-article">
+    <header class="post-header">
+      <h1>{title}</h1>
+      <div class="post-meta meta">
+        <FormattedDate date={date} />
+        {updated && (
+          <>
+            <span aria-hidden="true">&middot;</span>
+            <span>
+              Updated <FormattedDate date={updated} />
+            </span>
+          </>
+        )}
+        <span aria-hidden="true">&middot;</span>
+        <span>{minutes} min read</span>
+        {lang === 'zh' && <span class="badge">中文</span>}
+        {status && <StatusBadge status={status} />}
+        {draft && <span class="badge">Draft</span>}
+      </div>
+      <div class="post-topics">
+        <TopicChips topics={topics} />
+      </div>
+    </header>
+
+    {showToc && (
+      <nav class="toc" aria-label="Table of contents">
+        <p class="toc-title meta">Contents</p>
+        <ul>
+          {tocHeadings.map((h) => (
+            <li class:list={[{ 'toc-sub': h.depth === 3 }]}>
+              <a href={`#${h.slug}`}>{h.text}</a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    )}
+
+    <div class="prose">
+      <slot />
+    </div>
+
+    {(prev || next) && (
+      <nav class="post-nav" aria-label="Adjacent posts">
+        <div class="post-nav-item">
+          {prev && (
+            <>
+              <span class="meta">Older</span>
+              <a href={`/writing/${prev.id}`}>{prev.data.title}</a>
+            </>
+          )}
+        </div>
+        <div class="post-nav-item post-nav-next">
+          {next && (
+            <>
+              <span class="meta">Newer</span>
+              <a href={`/writing/${next.id}`}>{next.data.title}</a>
+            </>
+          )}
+        </div>
+      </nav>
+    )}
+  </article>
+</BaseLayout>
+
+<style>
+  .post-header {
+    margin-bottom: var(--space-lg);
+    padding-bottom: var(--space-md);
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .post-header h1 {
+    margin-bottom: 0.65rem;
+  }
+
+  .post-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .toc {
+    background-color: var(--code-bg);
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    padding: 0.85rem 1.1rem;
+    margin-bottom: var(--space-lg);
+  }
+
+  .toc-title {
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    font-size: 0.75rem;
+    margin: 0 0 0.4rem;
+  }
+
+  .toc ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    font-size: 0.92rem;
+  }
+
+  .toc li + li {
+    margin-top: 0.2rem;
+  }
+
+  .toc-sub {
+    padding-left: 1rem;
+  }
+
+  .toc a {
+    color: var(--fg);
+    text-decoration: none;
+  }
+
+  .toc a:hover {
+    color: var(--accent);
+    text-decoration: underline;
+  }
+
+  .post-nav {
+    margin-top: var(--space-xl);
+    padding-top: var(--space-md);
+    border-top: 1px solid var(--rule);
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  .post-nav-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+  }
+
+  .post-nav-next {
+    text-align: right;
+  }
+
+  @media (max-width: 560px) {
+    .post-nav {
+      grid-template-columns: 1fr;
+    }
+
+    .post-nav-next {
+      text-align: left;
+    }
+  }
+</style>

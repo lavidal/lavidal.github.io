@@ -1,0 +1,54 @@
+---
+import type { WritingStatus } from '../content.config';
+
+interface Props {
+  status: WritingStatus;
+}
+
+const STATUS_META: Record<
+  WritingStatus,
+  { label: string; description: string; className: string }
+> = {
+  exploration: {
+    label: 'Exploration',
+    description:
+      'Exploration — heuristic notes or conjecture investigation; not claimed as a rigorous proof.',
+    className: 'status-exploration',
+  },
+  'proof-sketch': {
+    label: 'Proof sketch',
+    description:
+      'Proof sketch — key steps outlined, full rigor and edge cases still being verified.',
+    className: 'status-sketch',
+  },
+  verified: {
+    label: 'Verified',
+    description: 'Verified — argument checked end-to-end.',
+    className: 'status-verified',
+  },
+};
+
+const { status } = Astro.props;
+const meta = STATUS_META[status];
+---
+
+<span class={`badge status-badge ${meta.className}`} title={meta.description}>
+  {meta.label}
+</span>
+
+<style>
+  .status-exploration {
+    background-color: var(--status-exploration-bg);
+    color: var(--status-exploration-fg);
+  }
+
+  .status-sketch {
+    background-color: var(--status-sketch-bg);
+    color: var(--status-sketch-fg);
+  }
+
+  .status-verified {
+    background-color: var(--status-verified-bg);
+    color: var(--status-verified-fg);
+  }
+</style>

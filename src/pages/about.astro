@@ -1,0 +1,72 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { TOPICS } from '../data/topics';
+import { SITE } from '../site.config';
+---
+
+<BaseLayout title="About" description={`About ${SITE.name}.`}>
+  <header class="page-header">
+    <h1>About</h1>
+  </header>
+
+  <section>
+    <p class="lead">
+      I'm {SITE.name}, a software engineer interested in artificial intelligence, distributed
+      systems, investing, and mathematics.
+    </p>
+    <p>
+      Before focusing on software systems, I spent years working through mathematics competition
+      problems. That habit of looking for clean invariants, counterexamples, and minimal models
+      still shapes how I design distributed software and think about markets.
+    </p>
+    <p>
+      This site is a quiet place to collect longer-form notes—both in English and in Chinese—on
+      things I am building, reading, or trying to prove.
+    </p>
+  </section>
+
+  <section aria-labelledby="interests-heading">
+    <h2 id="interests-heading" class="section-heading">
+      Areas of interest
+    </h2>
+    <ul>
+      {TOPICS.map((topic) => (
+        <li>
+          <a href={`/topics/${topic.id}`}>{topic.label}</a> — {topic.blurb}
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section aria-labelledby="contact-heading">
+    <h2 id="contact-heading" class="section-heading">
+      Elsewhere &amp; contact
+    </h2>
+    <ul>
+      <li>
+        GitHub:{' '}
+        <a href={SITE.github} rel="noopener noreferrer" target="_blank">
+          @lavidal
+        </a>
+      </li>
+      <li>
+        Feed: <a href="/rss.xml">RSS</a>
+      </li>
+      {SITE.email && (
+        <li>
+          Email: <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+        </li>
+      )}
+    </ul>
+  </section>
+
+  <section aria-labelledby="colophon-heading">
+    <h2 id="colophon-heading" class="section-heading">
+      Colophon
+    </h2>
+    <p class="muted">
+      Built with Astro and KaTeX, typeset in Source Serif 4, Inter, and JetBrains Mono, and hosted
+      on GitHub Pages.
+    </p>
+  </section>
+</BaseLayout>

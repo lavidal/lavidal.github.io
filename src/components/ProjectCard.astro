@@ -1,0 +1,100 @@
+---
+import type { ProjectEntry } from '../lib/collections';
+import TopicChips from './TopicChips.astro';
+
+interface Props {
+  project: ProjectEntry;
+}
+
+const { project } = Astro.props;
+const { title, summary, stack, status, visibility, repo, url, draft } = project.data;
+---
+
+<article class="project-card">
+  <header class="project-header">
+    <h3 class="project-title">{title}</h3>
+    <div class="project-badges">
+      <span class="badge">{status}</span>
+      <span class="badge">{visibility === 'private' ? 'Private repo' : 'Public repo'}</span>
+      {draft && <span class="badge">Draft</span>}
+    </div>
+  </header>
+
+  <p class="project-summary">{summary}</p>
+
+  <div class="project-meta">
+    <TopicChips topics={project.data.topics} />
+    <span class="meta stack-list">{stack.join(' · ')}</span>
+  </div>
+
+  {(repo || url) && (
+    <div class="project-links meta">
+      {url && (
+        <a href={url} rel="noopener noreferrer" target="_blank">
+          Live
+        </a>
+      )}
+      {repo && (
+        <a href={repo} rel="noopener noreferrer" target="_blank">
+          Source
+        </a>
+      )}
+    </div>
+  )}
+</article>
+
+<style>
+  .project-card {
+    padding: 1rem 0;
+    border-top: 1px solid var(--rule);
+  }
+
+  .project-card:last-child {
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .project-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0.5rem;
+    margin-bottom: 0.4rem;
+  }
+
+  .project-title {
+    margin: 0;
+    font-size: 1.12rem;
+  }
+
+  .project-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+  }
+
+  .project-summary {
+    margin: 0 0 0.65rem;
+    color: var(--muted);
+    font-size: 0.96rem;
+    line-height: 1.6;
+  }
+
+  .project-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem 1rem;
+  }
+
+  .stack-list {
+    font-size: 0.8rem;
+  }
+
+  .project-links {
+    display: flex;
+    gap: 1rem;
+    margin-top: 0.6rem;
+  }
+</style>

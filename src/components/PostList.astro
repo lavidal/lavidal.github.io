@@ -1,0 +1,95 @@
+---
+import type { WritingEntry } from '../lib/collections';
+import FormattedDate from './FormattedDate.astro';
+import StatusBadge from './StatusBadge.astro';
+
+interface Props {
+  posts: readonly WritingEntry[];
+  showTopics?: boolean;
+}
+
+const { posts, showTopics = false } = Astro.props;
+---
+
+<ul class="post-list">
+  {posts.map((post) => (
+    <li class="post-row">
+      <div class="post-date meta">
+        <FormattedDate date={post.data.date} />
+      </div>
+      <div class="post-main">
+        <a href={`/writing/${post.id}`} class="post-title">
+          {post.data.title}
+        </a>
+        <span class="post-badges">
+          {post.data.lang === 'zh' && <span class="badge">中文</span>}
+          {post.data.status && <StatusBadge status={post.data.status} />}
+          {post.data.draft && <span class="badge">Draft</span>}
+        </span>
+        {showTopics && post.data.description && <p class="post-desc">{post.data.description}</p>}
+      </div>
+    </li>
+  ))}
+</ul>
+
+<style>
+  .post-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .post-row {
+    display: grid;
+    grid-template-columns: 7.5rem 1fr;
+    gap: 0.35rem 1rem;
+    padding: 0.55rem 0;
+    align-items: baseline;
+  }
+
+  .post-row + .post-row {
+    margin-top: 0;
+    border-top: 1px solid var(--rule);
+  }
+
+  .post-date {
+    white-space: nowrap;
+  }
+
+  .post-main {
+    min-width: 0;
+  }
+
+  .post-title {
+    color: var(--fg);
+    text-decoration: none;
+    font-weight: 500;
+  }
+
+  .post-title:hover {
+    color: var(--accent);
+    text-decoration: underline;
+  }
+
+  .post-badges {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    margin-left: 0.45rem;
+    vertical-align: middle;
+  }
+
+  .post-desc {
+    margin: 0.25rem 0 0;
+    font-size: 0.92rem;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+
+  @media (max-width: 560px) {
+    .post-row {
+      grid-template-columns: 1fr;
+      gap: 0.15rem;
+    }
+  }
+</style>
