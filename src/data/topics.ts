@@ -35,8 +35,7 @@ export const TOPICS: readonly TopicMeta[] = [
     id: 'math',
     label: 'Mathematics',
     shortLabel: 'Math',
-    blurb:
-      'Competition-style problem solving, proof sketches, and exploratory notes on mathematical conjectures.',
+    blurb: 'Problem solving, proofs, and explorations of open conjectures.',
   },
 ] as const;
 

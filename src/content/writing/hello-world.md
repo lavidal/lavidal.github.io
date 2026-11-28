@@ -1,6 +1,6 @@
 ---
 title: Starting over
-description: Why I rebuilt this site, the four areas I write about, and a quick test of math and code rendering.
+description: A fresh start, and what I plan to write about across AI, systems, investing, and mathematics.
 date: 2026-11-27
 topics:
   - ai
@@ -11,51 +11,22 @@ lang: en
 draft: false
 ---
 
-I cleared out the old blog and rebuilt this site from scratch. Most of what I wrote years ago no longer reflects how I think or what I spend time on, and I wanted a quieter, faster place for longer-form notes in both English and Chinese.
+I've cleared out this site to start fresh. Going forward, it will be a home for longer-form writing on the problems I'm working on and the ideas I'm thinking through.
 
-## Four threads
+## What I'll write about
 
-Most of my reading and building falls into four overlapping buckets:
+- **AI.** How reasoning models and agentic systems behave in practice, and the compute infrastructure behind them.
+- **Systems & software engineering.** Distributed systems, storage, and concurrency, and the design decisions that determine how systems behave under load and failure.
+- **Investing.** Industry value chains, capital allocation, and how technical bottlenecks shape long-term outcomes.
+- **Mathematics.** Problem solving, proofs, and explorations of open conjectures.
 
-- **AI.** How reasoning models, tool-using agents, and the underlying compute infrastructure actually behave in practice.
-- **Systems & software engineering.** Distributed state, storage engines, concurrency, and the small design choices that decide whether a system degrades gracefully under load.
-- **Investing.** Supply-chain economics, balance-sheet fragility, and how technical bottlenecks translate into capital allocation over multi-year cycles.
-- **Mathematics.** Notes from a math-competition habit that never quite went away—clean invariants, proof sketches, and exploratory arguments around conjectures.
+## What's next
 
-## A note on mathematical writing
+Over the coming months, I plan to publish:
 
-Not every mathematical note belongs in the same epistemic bucket. On the [Math](/math) page, posts carry a status badge (_Exploration_, _Proof sketch_, or _Verified_) so working arguments are kept distinct from finished proofs.
+- Write-ups of selected software projects, covering design decisions and lessons learned.
+- Notes on AI systems and the infrastructure that supports them.
+- Research notes on markets and industry structure.
+- Mathematical notes, from olympiad-style problems to arguments on open conjectures.
 
-For typesetting check, inline math such as Euler's identity $e^{i\pi} + 1 = 0$ sits inline with the prose, while display equations sit on their own line. For instance, for any real numbers $a, b \ge 0$, the AM–GM inequality states:
-
-$$
-\frac{a + b}{2} \ge \sqrt{ab}.
-$$
-
-Its two-line proof comes from expanding $(\sqrt{a} - \sqrt{b})^2 \ge 0$, which gives $a - 2\sqrt{ab} + b \ge 0$ and rearranges immediately to the bound above, with equality if and only if $a = b$.
-
-## A small systems snippet
-
-I also want code examples to stay readable in both light and dark themes. Here is a tiny deterministic exponential-backoff helper in Go with a hard cap:
-
-```go
-package retry
-
-import "time"
-
-func Backoff(attempt int, base, max time.Duration) time.Duration {
-	if attempt <= 0 {
-		return base
-	}
-	delay := base
-	for i := 0; i < attempt && delay < max; i++ {
-		if delay > max/2 {
-			return max
-		}
-		delay *= 2
-	}
-	return min(delay, max)
-}
-```
-
-Most of my recent software work currently lives in private repositories; as I clean up write-ups, selected projects and notes will land here.
+Posts will be in English or Chinese depending on the topic. You can follow along via [RSS](/rss.xml).
