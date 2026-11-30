@@ -53,6 +53,14 @@ tags:
 
 Project entries live in `src/content/projects/*.md`. New entries start with `draft: true` and `visibility: private`. Flip `draft: false` to publish a project card on `/projects` (and set `featured: true` to highlight it on the home page). Leave `repo` omitted for private or coursework repositories.
 
+## View Counter (GoatCounter)
+
+Per-article and site-wide view counters use [GoatCounter](https://www.goatcounter.com/) (free for personal sites, cookieless, no banner required). Tracking and public counters stay disabled until a site code is configured.
+
+1. Create a free account at `https://www.goatcounter.com/signup` and choose a site code (for example `enzelong`).
+2. In your GoatCounter dashboard under **Settings &rarr; Site**, enable **"Allow adding visitor counts on your website"**.
+3. Set `goatcounterCode: '<your-code>'` in `src/site.config.ts` and push to `main`.
+
 ## Deployment (GitHub Pages)
 
 The `main` branch deploys automatically via `.github/workflows/deploy.yml` to `https://lavidal.github.io/`. The legacy Hexo blog remains archived on the `source` and `master` branches.

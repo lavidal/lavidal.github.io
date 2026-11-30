@@ -5,6 +5,7 @@ import BaseLayout from './BaseLayout.astro';
 import FormattedDate from '../components/FormattedDate.astro';
 import TopicChips from '../components/TopicChips.astro';
 import StatusBadge from '../components/StatusBadge.astro';
+import ViewCount from '../components/ViewCount.astro';
 import type { WritingEntry } from '../lib/collections';
 
 interface Props {
@@ -38,6 +39,7 @@ const showToc = tocHeadings.length >= 3;
         )}
         <span aria-hidden="true">&middot;</span>
         <span>{minutes} min read</span>
+        <ViewCount path={`/writing/${post.id}`} mode="views" prefixDot />
         {lang === 'zh' && <span class="badge">中文</span>}
         {status && <StatusBadge status={status} />}
         {draft && <span class="badge">Draft</span>}

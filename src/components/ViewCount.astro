@@ -1,0 +1,109 @@
+---
+import { buildCounterUrl, type ViewCountMode } from '../lib/viewCounter';
+import { SITE } from '../site.config';
+
+interface Props {
+  path: string;
+  mode?: ViewCountMode;
+  prefixDot?: boolean;
+}
+
+const { path, mode = 'views', prefixDot = false } = Astro.props;
+const counterUrl = buildCounterUrl(SITE.goatcounterCode, path);
+---
+
+{counterUrl && (
+  <span
+    class="view-count"
+    data-counter-url={counterUrl}
+    data-counter-mode={mode}
+    aria-live="polite"
+    hidden
+  >
+    {prefixDot && (
+      <span class="view-count-dot" aria-hidden="true">
+        &middot;
+      </span>
+    )}
+    <span class="view-count-text" />
+  </span>
+)}
+
+<script>
+  import { formatViewCount, type ViewCountMode } from '../lib/viewCounter';
+
+  interface GoatCounterResponse {
+    count?: string | number;
+    count_unique?: string | number;
+  }
+
+  function initViewCounters(): void {
+    const nodes = document.querySelectorAll<HTMLElement>('[data-counter-url]');
+    if (nodes.length === 0) {
+      return;
+    }
+
+    const pendingByUrl = new Map<string, Promise<string | number | null>>();
+
+    function fetchRawCount(url: string): Promise<string | number | null> {
+      const existing = pendingByUrl.get(url);
+      if (existing) {
+        return existing;
+      }
+
+      const request = fetch(url, { cache: 'no-store' })
+        .then((res) => {
+          if (!res.ok) {
+            return null;
+          }
+          return res.json() as Promise<GoatCounterResponse>;
+        })
+        .then((data) => {
+          if (!data || typeof data !== 'object') {
+            return null;
+          }
+          return data.count ?? data.count_unique ?? null;
+        })
+        .catch(() => null);
+
+      pendingByUrl.set(url, request);
+      return request;
+    }
+
+    nodes.forEach((el) => {
+      const url = el.dataset.counterUrl;
+      if (!url) {
+        return;
+      }
+      const mode: ViewCountMode = el.dataset.counterMode === 'total' ? 'total' : 'views';
+      const textEl = el.querySelector<HTMLElement>('.view-count-text');
+      if (!textEl) {
+        return;
+      }
+
+      void fetchRawCount(url).then((rawCount) => {
+        const formatted = formatViewCount(rawCount, mode);
+        if (!formatted) {
+          return;
+        }
+        textEl.textContent = formatted;
+        el.hidden = false;
+      });
+    });
+  }
+
+  initViewCounters();
+</script>
+
+<style>
+  .view-count {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    white-space: nowrap;
+  }
+
+  .view-count[hidden] {
+    display: none;
+  }
+</style>

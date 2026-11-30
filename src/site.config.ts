@@ -5,6 +5,7 @@ export interface SiteConfig {
   readonly url: string;
   readonly github: string;
   readonly email: string;
+  readonly goatcounterCode: string;
 }
 
 export const SITE: SiteConfig = {
@@ -16,4 +17,6 @@ export const SITE: SiteConfig = {
   url: 'https://lavidal.github.io',
   github: 'https://github.com/lavidal',
   email: '',
+  // Set your GoatCounter site code (see README.md -> View Counter) to enable view tracking & counts.
+  goatcounterCode: 'enze',
 };

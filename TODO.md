@@ -5,4 +5,5 @@
 - [ ] Review draft project cards in `src/content/projects/` and set `draft: false` on any private projects you want to showcase (keeping coursework `repo` links private).
 - [ ] Register a custom domain (e.g., `enzelong.com`) and follow the custom-domain checklist in `README.md`.
 - [ ] Write and publish your first mathematics conjecture or systems post in `src/content/writing/`.
-- [ ] Optional: add Giscus comments, privacy-friendly analytics (e.g., Cloudflare Web Analytics), or custom per-post OpenGraph images.
+- [x] Activate GoatCounter view tracking & public counts by setting `goatcounterCode` in `src/site.config.ts` (see `README.md`).
+- [ ] Optional: add Giscus comments or custom per-post OpenGraph images.
