@@ -33,18 +33,18 @@ describe('normalizeCounterPath', () => {
     expect(normalizeCounterPath('')).toBe('/');
   });
 
-  it('normalizes leading/trailing slashes and strips query/hash', () => {
+  it('normalizes leading/repeated slashes, preserves trailing slashes, and strips query/hash', () => {
     expect(normalizeCounterPath('writing/hello-world')).toBe('/writing/hello-world');
-    expect(normalizeCounterPath('/writing/hello-world/')).toBe('/writing/hello-world');
-    expect(normalizeCounterPath('/writing/hello-world///')).toBe('/writing/hello-world');
-    expect(normalizeCounterPath('/writing/hello-world/?ref=rss#top')).toBe('/writing/hello-world');
+    expect(normalizeCounterPath('/writing/hello-world/')).toBe('/writing/hello-world/');
+    expect(normalizeCounterPath('/writing//hello-world///')).toBe('/writing/hello-world/');
+    expect(normalizeCounterPath('/writing/hello-world/?ref=rss#top')).toBe('/writing/hello-world/');
   });
 });
 
 describe('buildCounterUrl', () => {
   it('returns null when siteCode is empty or invalid', () => {
     expect(buildCounterUrl('', 'TOTAL')).toBeNull();
-    expect(buildCounterUrl('   ', '/writing/hello-world')).toBeNull();
+    expect(buildCounterUrl('   ', '/writing/hello-world/')).toBeNull();
     expect(buildCounterUrl('bad/code', 'TOTAL')).toBeNull();
   });
 
@@ -53,7 +53,7 @@ describe('buildCounterUrl', () => {
       'https://enzelong.goatcounter.com/counter/TOTAL.json',
     );
     expect(buildCounterUrl('enzelong', '/writing/hello-world/')).toBe(
-      'https://enzelong.goatcounter.com/counter/%2Fwriting%2Fhello-world.json',
+      'https://enzelong.goatcounter.com/counter/%2Fwriting%2Fhello-world%2F.json',
     );
   });
 });

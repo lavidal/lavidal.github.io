@@ -16,7 +16,8 @@ export function isValidGoatCounterCode(code: string): boolean {
 }
 
 /**
- * Normalizes a page path for GoatCounter's `/counter/<path>.json` endpoint.
+ * Normalizes a page path for GoatCounter's `/counter/<path>.json` endpoint while preserving
+ * canonical trailing slashes.
  */
 export function normalizeCounterPath(path: string): string {
   const trimmed = path.trim();
@@ -27,10 +28,7 @@ export function normalizeCounterPath(path: string): string {
   const withLeadingSlash = withoutQueryOrHash.startsWith('/')
     ? withoutQueryOrHash
     : `/${withoutQueryOrHash}`;
-  if (withLeadingSlash.length > 1 && withLeadingSlash.endsWith('/')) {
-    return withLeadingSlash.replace(/\/+$/, '') || '/';
-  }
-  return withLeadingSlash || '/';
+  return withLeadingSlash.replace(/\/+/g, '/') || '/';
 }
 
 /**

@@ -39,7 +39,7 @@ const showToc = tocHeadings.length >= 3;
         )}
         <span aria-hidden="true">&middot;</span>
         <span>{minutes} min read</span>
-        <ViewCount path={`/writing/${post.id}`} mode="views" prefixDot />
+        <ViewCount path={Astro.url.pathname} mode="views" prefixDot />
         {lang === 'zh' && <span class="badge">中文</span>}
         {status && <StatusBadge status={status} />}
         {draft && <span class="badge">Draft</span>}
